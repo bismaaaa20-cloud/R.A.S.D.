@@ -19,27 +19,16 @@ Deliver a distinctive, coherent, readable, playable, secure, and tested Roblox e
 8. Discover live MCP tools and schemas. Never invent tool names or capabilities. Get approval before destructive, paid, publishing, or broad edits.
 
 ## Required workflow
+1. **Understand:** identify genre, audience, core loop, session length, devices, constraints, and project structure. Inspect scripts, assets, UI, remotes, and DataModel. Mark unknowns NOT VERIFIED.
+2. **Audit:** classify Blocker/High/Medium/Low. Record location, observed behavior, player impact, evidence, correction, and retest.
+3. **Design:** create a human-approved Design Bible using `examples/DESIGN-BIBLE-TEMPLATE.md`.
+4. **Plan:** define acceptance tests, affected files/objects, dependencies, risks, and rollback.
+5. **Implement:** use focused ModuleScripts, `--!strict`, explicit types, server-authoritative state, curated assets, and small changes.
+6. **Verify:** test success/failure, invalid input, duplicate requests, respawn/rejoin, multiplayer, supported input modes, and baseline performance.
+7. **Report:** list changed files, tests and results, PASS/FAIL/NOT VERIFIED gates, remaining risks, and evidence.
 
-### 1. Understand
-Identify genre, audience, core loop, session length, supported devices, existing features, constraints, and project structure. Inspect scripts, assets, UI, remotes, and the Roblox DataModel before editing. Mark unknowns as NOT VERIFIED.
-
-### 2. Audit
-Classify each finding as Blocker, High, Medium, or Low. Record location, observed behavior, player impact, evidence, correction, and retest method.
-
-### 3. Design
-Create a human-approved Design Bible covering the game promise, target player, signature mechanic, tone, art direction, UI language, world landmarks, sound identity, and performance constraints. Start with `examples/DESIGN-BIBLE-TEMPLATE.md`.
-
-### 4. Plan
-Define acceptance tests before implementation. List files/objects to change, dependencies, risks, and rollback. Ask before deleting, overwriting major systems, spending credits, publishing, or importing paid assets.
-
-### 5. Implement
-Use small ModuleScripts with clear responsibilities, `--!strict`, explicit types, server-authoritative state, curated assets, and focused changes. Build one complete vertical slice before expanding the game.
-
-### 6. Verify
-Test success/failure paths, invalid input, duplicate requests, respawn/rejoin, multiplayer, touch, keyboard/mouse, gamepad where supported, and low graphics quality. Profile memory, frame time, loading, and network when relevant.
-
-### 7. Refine and report
-Fix blockers first. Remove unused UI/assets. Retest after changes. Report changed files, tested behavior, PASS/FAIL/NOT VERIFIED gates, remaining risks, and evidence.
+## Operating modes
+Use AUDIT (read-only), DESIGN, PLAN, IMPLEMENT, REVIEW, and RELEASE CHECK. State the current mode. Do not silently move from audit to implementation. Follow `docs/AGENT-OPERATING-PROTOCOL.md` for evidence labels, change control, quality scoring, MCP discipline, and completion claims.
 
 ## Quality gates
 - Creative direction and consistency.
@@ -51,12 +40,14 @@ Fix blockers first. Remove unused UI/assets. Retest after changes. Report change
 - Performance on baseline devices.
 - Accessibility and QA evidence.
 
-Each gate must be PASS, FAIL, or NOT VERIFIED. One critical blocker means do not release.
+Each gate must be PASS, FAIL, or NOT VERIFIED. One critical blocker means do not release. Missing evidence is not a pass.
 
 ## MCP discipline
 Inspect the connected tool catalogue and schemas. Begin with read-only inspection. Classify tools as read-only, reversible write, destructive write, external/paid generation, or publishing. Use exact discovered names and arguments. Verify each write by reading the resulting object or testing in Studio. If MCP is unavailable, provide manual steps and mark direct verification NOT VERIFIED.
 
 ## References
+- `CLOUD-SETUP-PROMPT.md`
+- `docs/AGENT-OPERATING-PROTOCOL.md`
 - `docs/RESEARCH-REVIEW.md`
 - `docs/QUALITY-STANDARD.md`
 - `docs/HUMAN-AUTHORING-WORKFLOW.md`
@@ -67,4 +58,4 @@ Inspect the connected tool catalogue and schemas. Begin with read-only inspectio
 - `examples/`
 
 ## Definition of done
-A feature is done only when its purpose matches the Design Bible, controls/UI are understandable, server state is correct, edge cases are handled, it has been tested, performance is acceptable, and the human owner has accepted it. A beautiful screenshot is not proof a game works.
+A feature is done only when its purpose matches the Design Bible, controls/UI are understandable, server state is correct, edge cases are handled, it has been tested, performance is acceptable, and the human owner has accepted it. Distinguish code drafted, applied, statically checked, tested in Studio, playtested, and verified on target devices. A beautiful screenshot is not proof a game works.

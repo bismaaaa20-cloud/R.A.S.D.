@@ -15,9 +15,11 @@ R.A.S.D. helps developers build, audit, and polish distinctive, coherent, readab
 1. [Research review](docs/RESEARCH-REVIEW.md): developer reports, recurring failures, evidence, and limitations.
 2. [Quality standard](docs/QUALITY-STANDARD.md): whole-game quality gates and definition of done.
 3. [Human-directed workflow](docs/HUMAN-AUTHORING-WORKFLOW.md): keep creative ownership with the developer.
-4. Specialist guides: [UI/UX](docs/UI-UX.md), [world and assets](docs/WORLD-AND-ASSETS.md), [gameplay and algorithms](docs/GAMEPLAY-ALGORITHMS.md), [Luau and QA](docs/LUAU-AND-QA.md).
-5. [SKILL.md](SKILL.md): reusable agent instructions.
-6. [Examples](examples/): Design Bible, UI wireframe, procedural-layout algorithm, and Luau service patterns.
+4. [AI Agent Operating Protocol](docs/AGENT-OPERATING-PROTOCOL.md): evidence, change control, scoring, MCP discipline, and completion rules.
+5. [Cloud Setup Prompt](CLOUD-SETUP-PROMPT.md): ready-to-paste instructions for Claude Projects or another AI workspace.
+6. Specialist guides: [UI/UX](docs/UI-UX.md), [world and assets](docs/WORLD-AND-ASSETS.md), [gameplay and algorithms](docs/GAMEPLAY-ALGORITHMS.md), [Luau and QA](docs/LUAU-AND-QA.md).
+7. [SKILL.md](SKILL.md): reusable agent instructions.
+8. [Examples](examples/): Design Bible, UI wireframe, procedural-layout algorithm, and Luau service patterns.
 
 ## Recommended Roblox language
 
@@ -32,7 +34,7 @@ R.A.S.D. helps developers build, audit, and polish distinctive, coherent, readab
 Copy the repository contents into `.claude/skills/rasd-roblox/`, keeping `SKILL.md`, `docs/`, and `examples/` together. Then ask Claude Code to use the `rasd-roblox` skill.
 
 ### Claude.ai or another AI client
-Upload the repository files or the skill document through the platform's supported custom-skill/project-instructions feature. Keep reference docs and examples available. MCP servers such as ForgeGUI or Roblox Studio MCP must be connected separately.
+Upload the repository files or the skill document through the platform's supported custom-skill/project-instructions feature. For the easiest setup, start with [CLOUD-SETUP-PROMPT.md](CLOUD-SETUP-PROMPT.md) and attach the framework files. MCP servers such as ForgeGUI or Roblox Studio MCP must be connected separately.
 
 ## Non-negotiable rules
 
